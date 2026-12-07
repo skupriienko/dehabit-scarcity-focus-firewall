@@ -9,3 +9,10 @@ build/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Build, test, cache, and environment artifacts
+.hypothesis/
+target/
+rust/target/
+*.so
+.env
