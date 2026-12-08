@@ -1,4 +1,4 @@
-"""Zero-dependency CLI for dehabit-scarcity-focus-firewall."""
+"""Zero-dependency CLI for focuswall."""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +20,7 @@ def _load_json(source: str) -> Any:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="dehabit-scarcity-focus-firewall",
+        prog="focuswall",
         description="De-Habit focus firewall & Pkm_syncer bidirectional Markdown vault synchronizer.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

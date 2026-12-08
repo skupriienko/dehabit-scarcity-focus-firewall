@@ -5,12 +5,12 @@ import io
 
 import pytest
 
-from dehabit_scarcity_focus_firewall import (
+from focuswall import (
     evaluate_context_switch_cooldown,
     normalize_domains,
     parse_frontmatter,
 )
-from dehabit_scarcity_focus_firewall.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from focuswall.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 @pytest.mark.parametrize("bad_domain", ["not a domain", "localhost", "-bad.com", "http://x.com"])

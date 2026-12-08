@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import random
 
-from dehabit_scarcity_focus_firewall import (
+from focuswall import (
     compute_note_hash,
     evaluate_context_switch_cooldown,
     normalize_domains,

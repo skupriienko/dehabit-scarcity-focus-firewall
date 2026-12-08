@@ -2,18 +2,18 @@
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/dehabit-scarcity-focus-firewall"
+Repository = "https://github.com/skupriienko/focuswall"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/dehabit-scarcity-focus-firewall/issues"
+Issues = "https://github.com/skupriienko/focuswall/issues"
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dehabit-scarcity-focus-firewall"
-version = "1.0.0"
-description = "Zero-dependency deep-work attention firewall: De-Habit distraction-domain hosts/DNS-zone policy generator with context-switch cooldowns, and Pkm_syncer deterministic bidirectional Markdown vault & frontmatter hash synchronizer."
+name = "focuswall"
+version = "1.0.1"
+description = "Eliminate impulse context-switching and unguarded distraction leaks: deterministic `/etc/hosts` & DNS RPZ sinkhole policy generator, context-switch cooldown gate, and SHA-256 Markdown vault sync planner."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -48,14 +48,14 @@ dev = [
 ]
 
 [project.scripts]
-dehabit-scarcity-focus-firewall = "dehabit_scarcity_focus_firewall.cli:main"
-dehabit-scarcity-focus-firewall-mcp = "dehabit_scarcity_focus_firewall.mcp_server:main"
+focuswall = "focuswall.cli:main"
+focuswall-mcp = "focuswall.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-dehabit_scarcity_focus_firewall = ["py.typed"]
+focuswall = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -5,8 +5,8 @@ import io
 import json
 from pathlib import Path
 
-from dehabit_scarcity_focus_firewall.cli import main as cli_main
-from dehabit_scarcity_focus_firewall.mcp_server import PROTOCOL_VERSION, run_stdio_server
+from focuswall.cli import main as cli_main
+from focuswall.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
 def test_integration_cli_subcommands(tmp_path: Path) -> None:

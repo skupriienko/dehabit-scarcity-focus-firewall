@@ -9,8 +9,8 @@ from typing import Any, TextIO
 from .dehabit import evaluate_context_switch_cooldown, generate_focus_policy
 from .pkm_syncer import apply_vault_sync, plan_vault_sync
 
-SERVER_NAME = "dehabit-scarcity-focus-firewall-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "focuswall-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

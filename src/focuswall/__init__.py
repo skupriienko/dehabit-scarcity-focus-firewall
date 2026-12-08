@@ -20,4 +20,4 @@ __all__ = [
     "plan_vault_sync",
     "scan_vault_hashes",
 ]
-__version__ = "1.0.0"
+__version__ = "1.0.1"

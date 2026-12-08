@@ -1,7 +1,7 @@
 """Mutation-style sensitivity tests for De-Habit and Pkm_syncer."""
 from __future__ import annotations
 
-from dehabit_scarcity_focus_firewall import (
+from focuswall import (
     compute_note_hash,
     evaluate_context_switch_cooldown,
     plan_vault_sync,

@@ -1,60 +1,61 @@
-# dehabit-scarcity-focus-firewall
+# focuswall
 
-[![CI](https://github.com/skupriienko/dehabit-scarcity-focus-firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/dehabit-scarcity-focus-firewall/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-brightgreen.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+[![CI](https://github.com/skupriienko/focuswall/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/focuswall/actions/workflows/ci.yml) ![Version v1.0.1](https://img.shields.io/badge/version-v1.0.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-Zero-dependency deep-work attention firewall: distraction-domain hosts/DNS-zone policy generator with context-switch cooldowns and deterministic Markdown vault hash synchronizer.
-
-## Why It Exists
-
-Context switching destroys deep engineering flow, while fragmented PKM notes drift across workspaces. `dehabit-scarcity-focus-firewall` pairs enforceable network focus policies with deterministic bidirectional Markdown synchronization.
-
-## First-Principles Architecture
-
-- **De-Habit Focus Policy Generator (`dehabit.py`)**: Normalizes distraction domains (`normalize_domains`) and emits `/etc/hosts` or DNS-zone block policies (`generate_focus_policy`).
-- **Context-Switch Cooldown Guard**: Evaluates focus-session state and enforces cooldown windows (`evaluate_context_switch_cooldown`) before allowing domain unblocking.
-- **PKM Vault Hash Synchronizer (`pkm_syncer.py`)**: Parses YAML frontmatter (`parse_frontmatter`), computes deterministic content hashes (`compute_note_hash`), and plans/applies conflict-safe bidirectional Markdown sync (`plan_vault_sync`, `apply_vault_sync`).
+Eliminate impulse context-switching and unguarded distraction leaks: deterministic `/etc/hosts` & DNS RPZ sinkhole policy generator, context-switch cooldown gate, and SHA-256 Markdown vault sync planner.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/dehabit-scarcity-focus-firewall.git"
+pip install -e .
 ```
 
-## CLI Quickstart
+## Quickstart
 
-Available subcommands: `check-cooldown`, `generate-policy`, `sync-vaults`
+Run the verified quickstart script:
 
 ```bash
-dehabit-scarcity-focus-firewall --help
-dehabit-scarcity-focus-firewall generate-policy --help
+python examples/quickstart.py
+focuswall --help
 ```
-
-## Python API Quickstart
 
 ```python
-from dehabit_scarcity_focus_firewall import generate_focus_policy, evaluate_context_switch_cooldown
+"""Quickstart example for focuswall."""
+from focuswall import (
+    compute_note_hash,
+    evaluate_context_switch_cooldown,
+    generate_focus_policy,
+)
 
-policy = generate_focus_policy(["news.ycombinator.com", "reddit.com"], format="hosts")
-print(policy)
+policy = generate_focus_policy(["news.ycombinator.com", "reddit.com"])
+assert "0.0.0.0" in policy["hosts_block"]
+
+cool = evaluate_context_switch_cooldown(last_switch_epoch_s=1000, now_epoch_s=1200, cooldown_seconds=900)
+assert cool["allowed"] is False
+
+h = compute_note_hash("---\ntitle: Test\n---\nBody text\n")
+assert len(h) == 64
+print("focuswall quickstart OK:", cool["remaining_seconds"])
 ```
 
-## MCP Server Configuration
+## Technical Architecture & Specialist Reference
 
-Expose this toolkit over stdio JSON-RPC 2.0 (`MCP 2026-07-28`) via `dehabit-scarcity-focus-firewall-mcp`.
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-Available MCP tools: `dehabit_generate_policy`, `dehabit_check_cooldown`, `pkm_plan_vault_sync`, `pkm_apply_vault_sync`, `check_license_status`
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` / submodules | Focus policy generator (`generate_focus_policy`, `normalize_domains`), cooldown gate (`evaluate_context_switch_cooldown`), and Markdown vault sync (`scan_vault_hashes`, `plan_vault_sync`, `apply_vault_sync`). |
+| `cli.py` & `mcp_server.py` | CLI (`generate-policy`, `check-cooldown`, `sync-vaults`) and MCP server. |
 
-```json
-{
-  "mcpServers": {
-    "dehabit-scarcity-focus-firewall": {
-      "command": "dehabit-scarcity-focus-firewall-mcp",
-      "args": []
-    }
-  }
-}
-```
+- **CLI subcommands:** `generate-policy`, `check-cooldown`, `sync-vaults`
+- **MCP server:** `focuswall-mcp` (stdio JSON-RPC 2.0)
 
-## License
+## When NOT to Use
 
-Licensed under the **MIT** License. See [LICENSE](LICENSE) for full details.
+- You need a kernel-level packet filter, OS daemon, or browser extension.
+- You want real-time cloud-hosted note synchronization (use Syncthing/Git).
+- You require OAuth/SSO user management.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

@@ -1,19 +1,19 @@
 ---
-name: dehabit-scarcity-focus-firewall
+name: focuswall
 description: Zero-dependency deep-work attention firewall combining De-Habit hosts/DNS-zone distraction blocklist generation and context-switch cooldowns with Pkm_syncer bidirectional Markdown vault & frontmatter hash synchronization.
 ---
 
-# dehabit-scarcity-focus-firewall
+# focuswall
 
 Protect deep-work attention and synchronize Markdown knowledge vaults deterministically with zero runtime dependencies.
 
 ## CLI Usage
 
 ```bash
-dehabit-scarcity-focus-firewall generate-policy policy.json
-dehabit-scarcity-focus-firewall check-cooldown cooldown.json
-dehabit-scarcity-focus-firewall sync-vaults left_dir/ right_dir/ --dry-run
-dehabit-scarcity-focus-firewall-mcp
+focuswall generate-policy policy.json
+focuswall check-cooldown cooldown.json
+focuswall sync-vaults left_dir/ right_dir/ --dry-run
+focuswall-mcp
 ```
 
 ## Consolidated Capabilities

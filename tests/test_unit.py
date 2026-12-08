@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from dehabit_scarcity_focus_firewall import (
+from focuswall import (
     apply_vault_sync,
     compute_note_hash,
     evaluate_context_switch_cooldown,
